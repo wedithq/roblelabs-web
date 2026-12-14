@@ -1,0 +1,253 @@
+---
+const suites = [
+	{
+		tag: "PRESENCIAL / PUNTO DE VENTA",
+		title: "Identidad Presencial y SmartPOS Biométrico",
+		description:
+			"Despliegue inmediato en sucursales, retail y fuerza de ventas en terreno con terminales autónomos y lectura directa del chip de la cédula.",
+		links: [
+			{
+				label: "SmartPOS Biométrico",
+				meta: "Terminal todo-en-uno con biometría y pago",
+				href: "/#metricas",
+			},
+			{
+				label: "Match on Card 1:1",
+				meta: "Validación criptográfica contra chip sin exposición",
+				href: "/#casos-exito",
+			},
+			{
+				label: "Lectura NFC de Cédula",
+				meta: "Extracción y verificación de documento en 5 segundos",
+				href: "/#metricas",
+			},
+			{
+				label: "Ver detalles de SmartPOS",
+				meta: "Arquitectura hardware y despliegue nacional",
+				href: "/#contacto",
+				highlight: true,
+			},
+		],
+	},
+	{
+		tag: "DIGITAL / ONBOARDING & FIRMA",
+		title: "Onboarding Remoto y Firma Electrónica Avanzada",
+		description:
+			"API unificada para verificación facial remota, prueba de vida pasiva certificada y firma de contratos con plena validez legal en Latinoamérica.",
+		links: [
+			{
+				label: "Prueba de vida pasiva",
+				meta: "Detección anti-spoofing certificada NIST",
+				href: "/#metricas",
+			},
+			{
+				label: "Firma Electrónica Avanzada (FEA)",
+				meta: "Emisión y custodia conforme a Ley 19.799",
+				href: "/#casos-exito",
+			},
+			{
+				label: "Validación KYC / AML en tiempo real",
+				meta: "Orquestación de reglas y listas restrictivas",
+				href: "/posts",
+			},
+			{
+				label: "Explorar API Biométrica",
+				meta: "SDK Web, iOS, Android y endpoints REST",
+				href: "/#contacto",
+				highlight: true,
+			},
+		],
+	},
+];
+---
+
+<section id="plataforma" class="rl-platform-band">
+	<div class="rl-container">
+		<div class="rl-platform-header">
+			<div>
+				<span class="rl-tag rl-tag--dark">PLATAFORMA UNIFICADA</span>
+				<h2 class="rl-platform-title">
+					Un solo motor de identidad para canales presenciales y digitales
+				</h2>
+			</div>
+			<p class="rl-platform-desc">
+				Orquesta validación biométrica, lectura NFC y firma electrónica avanzada desde una única consola operativa, reduciendo la fricción para clientes legítimos y bloqueando la suplantación de identidad.
+			</p>
+		</div>
+
+		<div class="rl-suites-grid">
+			{
+				suites.map((suite) => (
+					<article class="rl-suite-card">
+						<div class="rl-suite-head">
+							<span class="rl-tag rl-tag--light">{suite.tag}</span>
+							<h3 class="rl-suite-title">{suite.title}</h3>
+							<p class="rl-suite-desc">{suite.description}</p>
+						</div>
+
+						<ul class="rl-suite-links">
+							{suite.links.map((item) => (
+								<li class="rl-suite-row">
+									<a
+										href={item.href}
+										class:list={["rl-suite-link", { "is-highlight": item.highlight }]}
+									>
+										<div>
+											<div class="rl-suite-link-title">{item.label}</div>
+											<div class="rl-suite-link-meta">{item.meta}</div>
+										</div>
+										<span class="rl-suite-arrow" aria-hidden="true">→</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.rl-platform-band {
+		background-color: var(--rl-deep-charcoal);
+		color: var(--rl-white);
+		padding-block: 72px;
+	}
+
+	.rl-platform-header {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+		gap: 32px;
+		align-items: end;
+		margin-bottom: 40px;
+	}
+
+	.rl-platform-title {
+		margin: 14px 0 0;
+		font-size: var(--text-h2);
+		line-height: var(--leading-h2);
+		letter-spacing: var(--tracking-h2);
+		font-weight: 700;
+		color: var(--rl-white);
+	}
+
+	.rl-platform-desc {
+		margin: 0;
+		font-size: var(--text-body);
+		line-height: var(--leading-body);
+		color: var(--rl-dark-muted);
+	}
+
+	.rl-suites-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px;
+	}
+
+	.rl-suite-card {
+		background-color: var(--rl-white);
+		color: var(--rl-deep-charcoal);
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--rl-border-subtle);
+		box-shadow: var(--shadow-card);
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+
+	.rl-suite-head {
+		padding: 28px 28px 20px;
+		border-bottom: 1px solid var(--rl-border-subtle);
+	}
+
+	.rl-suite-title {
+		margin: 14px 0 10px;
+		font-size: var(--text-h3);
+		line-height: var(--leading-h3);
+		letter-spacing: var(--tracking-h3);
+		font-weight: 600;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-suite-desc {
+		margin: 0;
+		font-size: 15px;
+		line-height: 23px;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-suite-links {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+	}
+
+	.rl-suite-row + .rl-suite-row {
+		border-top: 1px solid var(--rl-border-subtle);
+	}
+
+	.rl-suite-link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 16px 28px;
+		transition: background-color var(--dur-fast) var(--ease-out);
+	}
+
+	.rl-suite-link:hover {
+		background-color: var(--rl-canvas-light);
+	}
+
+	.rl-suite-link-title {
+		font-size: 15px;
+		font-weight: 600;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-suite-link.is-highlight .rl-suite-link-title {
+		color: var(--rl-primary);
+		font-weight: 700;
+	}
+
+	.rl-suite-link-meta {
+		font-size: 13px;
+		line-height: 19px;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-suite-arrow {
+		font-size: 18px;
+		font-weight: 600;
+		color: var(--rl-primary-red);
+		transition: transform var(--dur-fast) var(--ease-out);
+		flex-shrink: 0;
+	}
+
+	.rl-suite-link:hover .rl-suite-arrow {
+		transform: translateX(4px);
+	}
+
+	@media (max-width: 900px) {
+		.rl-platform-band {
+			padding-block: 56px;
+		}
+		.rl-platform-header,
+		.rl-suites-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.rl-suite-head {
+			padding: 22px 20px 16px;
+		}
+		.rl-suite-link {
+			padding: 14px 20px;
+		}
+	}
+</style>

@@ -1,7 +1,7 @@
 ---
 import { getEmDashCollection, getTermsForEntries } from "emdash";
-import { Image } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
 
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
 const {
@@ -28,43 +28,125 @@ const postsWithTags = posts.map((post) => ({
 }));
 ---
 
-<Base title="All Posts">
-	<h1>Posts</h1>
+<Base
+	title="Publicaciones"
+	description="Artículos técnicos, regulación y casos de uso sobre validación biométrica, SmartPOS y Firma Electrónica Avanzada."
+>
+	<header class="rl-archive-header">
+		<span class="rl-tag rl-tag--light">CONOCIMIENTO Y REGULACIÓN</span>
+		<h1 class="rl-archive-title">Publicaciones</h1>
+		<p class="rl-archive-desc">
+			Notas técnicas, estándares NIST, Ley 19.799 y guías de arquitectura para equipos de identidad digital y prevención de fraude.
+		</p>
+	</header>
 
 	{
 		postsWithTags.length === 0 ? (
-			<p>No posts yet.</p>
+			<div class="rl-empty-state">
+				<p>No hay publicaciones disponibles todavía.</p>
+				<a href="/_emdash/admin/content/posts/new" class="rl-btn rl-btn--primary rl-btn--sm">
+					Crear primera publicación
+				</a>
+			</div>
 		) : (
-			<ul>
+			<div class="rl-archive-grid">
 				{postsWithTags.map(({ post, tags }) => (
-					<li>
-						<a href={`/posts/${post.id}`}>
-							{post.data.featured_image && (
-								<div {...post.edit.featured_image}><Image image={post.data.featured_image} /></div>
-							)}
-							<h2 {...post.edit.title}>{post.data.title}</h2>
-						</a>
-						{post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
-						{tags.length > 0 && (
-							<div>
-								{tags.map((t) => (
-									<a href={`/tag/${t.slug}`}>{t.label}</a>
-								))}
-							</div>
-						)}
-					</li>
+					<PostCard post={post} tags={tags} />
 				))}
-			</ul>
+			</div>
 		)
 	}
-	<nav aria-label="Pagination">
-		{cursor && <a href="/posts">First page</a>}
-		{
-			nextCursor && (
-				<a href={`/posts?cursor=${encodeURIComponent(nextCursor)}`}>
-					Next page
-				</a>
-			)
-		}
-	</nav>
+
+	{
+		(cursor || nextCursor) && (
+			<nav class="rl-pagination" aria-label="Paginación">
+				{cursor && (
+					<a href="/posts" class="rl-btn rl-btn--secondary rl-btn--sm">
+						← Primera página
+					</a>
+				)}
+				{nextCursor && (
+					<a
+						href={`/posts?cursor=${encodeURIComponent(nextCursor)}`}
+						class="rl-btn rl-btn--secondary rl-btn--sm"
+					>
+						Página siguiente →
+					</a>
+				)}
+			</nav>
+		)
+	}
 </Base>
+
+<style>
+	.rl-archive-header {
+		padding-bottom: 32px;
+		margin-bottom: 36px;
+		border-bottom: 1px solid var(--rl-border-subtle);
+	}
+
+	.rl-archive-title {
+		margin: 14px 0 10px;
+		font-size: var(--text-display-lg);
+		line-height: var(--leading-display-lg);
+		letter-spacing: var(--tracking-display-lg);
+		font-weight: 700;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-archive-desc {
+		margin: 0;
+		max-width: 680px;
+		font-size: var(--text-body);
+		line-height: var(--leading-body);
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-archive-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 24px;
+	}
+
+	.rl-empty-state {
+		padding: 36px;
+		background-color: var(--rl-canvas-light);
+		border: 1px solid var(--rl-border-subtle);
+		border-radius: var(--radius-lg);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+
+	.rl-empty-state p {
+		margin: 0;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-pagination {
+		margin-top: 40px;
+		padding-top: 24px;
+		border-top: 1px solid var(--rl-border-subtle);
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	@media (max-width: 960px) {
+		.rl-archive-title {
+			font-size: var(--text-display-mobile);
+			line-height: var(--leading-display-mobile);
+		}
+		.rl-archive-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.rl-archive-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

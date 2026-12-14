@@ -34,9 +34,47 @@ const seo = getSeoMeta(page, {
 	canonical={seo.canonical}
 	content={{ collection: "pages", id: page.data.id, slug }}
 >
-	<article>
-		<h1 {...page.edit.title}>{page.data.title}</h1>
+	<article class="rl-page-article">
+		<header class="rl-page-header">
+			<span class="rl-tag rl-tag--light">ROBLELABS ENTERPRISE</span>
+			<h1 class="rl-page-title" {...page.edit.title}>{page.data.title}</h1>
+		</header>
 
-		<PortableText value={page.data.content} />
+		<div class="rl-prose rl-page-body">
+			<PortableText value={page.data.content} />
+		</div>
 	</article>
 </Base>
+
+<style>
+	.rl-page-article {
+		max-width: 840px;
+		margin-inline: auto;
+	}
+
+	.rl-page-header {
+		padding-bottom: 24px;
+		margin-bottom: 32px;
+		border-bottom: 1px solid var(--rl-border-subtle);
+	}
+
+	.rl-page-title {
+		margin: 14px 0 0;
+		font-size: var(--text-display-lg);
+		line-height: var(--leading-display-lg);
+		letter-spacing: var(--tracking-display-lg);
+		font-weight: 700;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-page-body {
+		padding-bottom: 16px;
+	}
+
+	@media (max-width: 900px) {
+		.rl-page-title {
+			font-size: var(--text-display-mobile);
+			line-height: var(--leading-display-mobile);
+		}
+	}
+</style>

@@ -2,64 +2,64 @@
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
 	"meta": {
-		"name": "Starter",
-		"description": "A minimal EmDash starter with posts and pages",
-		"author": "EmDash"
+		"name": "RobleLabs",
+		"description": "Plantilla empresarial EmDash para RobleLabs: verificación biométrica, SmartPOS y Firma Electrónica Avanzada",
+		"author": "RobleLabs"
 	},
 	"settings": {
-		"title": "My Site",
-		"tagline": "Built with EmDash"
+		"title": "RobleLabs",
+		"tagline": "Verificación biométrica, SmartPOS y firma electrónica avanzada para empresas en Latinoamérica."
 	},
 	"collections": [
 		{
 			"slug": "posts",
-			"label": "Posts",
-			"labelSingular": "Post",
+			"label": "Publicaciones",
+			"labelSingular": "Publicación",
 			"urlPattern": "/posts/{slug}",
 			"supports": ["drafts", "revisions", "preview", "search", "seo"],
 			"fields": [
 				{
 					"slug": "title",
-					"label": "Title",
+					"label": "Título",
 					"type": "string",
 					"required": true,
 					"searchable": true
 				},
 				{
 					"slug": "featured_image",
-					"label": "Featured Image",
+					"label": "Imagen destacada",
 					"type": "image"
 				},
 				{
 					"slug": "content",
-					"label": "Content",
+					"label": "Contenido",
 					"type": "portableText",
 					"searchable": true
 				},
 				{
 					"slug": "excerpt",
-					"label": "Excerpt",
+					"label": "Extracto",
 					"type": "text"
 				}
 			]
 		},
 		{
 			"slug": "pages",
-			"label": "Pages",
-			"labelSingular": "Page",
+			"label": "Páginas",
+			"labelSingular": "Página",
 			"urlPattern": "/{slug}",
 			"supports": ["drafts", "revisions", "preview", "search", "seo"],
 			"fields": [
 				{
 					"slug": "title",
-					"label": "Title",
+					"label": "Título",
 					"type": "string",
 					"required": true,
 					"searchable": true
 				},
 				{
 					"slug": "content",
-					"label": "Content",
+					"label": "Contenido",
 					"type": "portableText",
 					"searchable": true
 				}
@@ -69,35 +69,39 @@
 	"taxonomies": [
 		{
 			"name": "category",
-			"label": "Categories",
-			"labelSingular": "Category",
+			"label": "Categorías",
+			"labelSingular": "Categoría",
 			"hierarchical": true,
 			"collections": ["posts"],
 			"terms": [
 				{
-					"slug": "general",
-					"label": "General"
+					"slug": "biometria",
+					"label": "Biometría"
 				},
 				{
-					"slug": "updates",
-					"label": "Updates"
+					"slug": "cumplimiento",
+					"label": "Cumplimiento"
 				}
 			]
 		},
 		{
 			"name": "tag",
-			"label": "Tags",
-			"labelSingular": "Tag",
+			"label": "Etiquetas",
+			"labelSingular": "Etiqueta",
 			"hierarchical": false,
 			"collections": ["posts"],
 			"terms": [
 				{
-					"slug": "starter",
-					"label": "Starter"
+					"slug": "smartpos",
+					"label": "SmartPOS"
 				},
 				{
-					"slug": "example",
-					"label": "Example"
+					"slug": "fea",
+					"label": "FEA Ley 19.799"
+				},
+				{
+					"slug": "nfc",
+					"label": "Lectura NFC"
 				}
 			]
 		}
@@ -105,21 +109,31 @@
 	"menus": [
 		{
 			"name": "primary",
-			"label": "Primary Navigation",
+			"label": "Navegación Principal",
 			"items": [
 				{
 					"type": "custom",
-					"label": "Home",
+					"label": "Inicio",
 					"url": "/"
 				},
 				{
 					"type": "custom",
-					"label": "Posts",
+					"label": "Plataforma",
+					"url": "/#plataforma"
+				},
+				{
+					"type": "custom",
+					"label": "Casos de Éxito",
+					"url": "/#casos-exito"
+				},
+				{
+					"type": "custom",
+					"label": "Publicaciones",
 					"url": "/posts"
 				},
 				{
 					"type": "custom",
-					"label": "About",
+					"label": "Nosotros",
 					"url": "/about"
 				}
 			]
@@ -128,23 +142,23 @@
 	"widgetAreas": [
 		{
 			"name": "sidebar",
-			"label": "Sidebar",
-			"description": "Sidebar widget area",
+			"label": "Barra lateral",
+			"description": "Área de widgets para páginas de detalle de publicaciones",
 			"widgets": [
 				{
 					"type": "component",
 					"componentId": "core:search",
-					"title": "Search"
+					"title": "Buscar"
 				},
 				{
 					"type": "component",
 					"componentId": "core:categories",
-					"title": "Categories"
+					"title": "Categorías"
 				},
 				{
 					"type": "component",
 					"componentId": "core:recent-posts",
-					"title": "Recent Posts",
+					"title": "Publicaciones recientes",
 					"props": {
 						"count": 5
 					}
@@ -159,7 +173,7 @@
 				"slug": "about",
 				"status": "published",
 				"data": {
-					"title": "About",
+					"title": "Sobre RobleLabs",
 					"content": [
 						{
 							"_type": "block",
@@ -167,32 +181,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "This is the about page. Edit it in the admin panel or replace this template with your own design.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						}
-					]
-				}
-			}
-		],
-		"posts": [
-			{
-				"id": "post-1",
-				"slug": "welcome",
-				"status": "published",
-				"data": {
-					"title": "Welcome",
-					"excerpt": "Your first post. Replace this with your own content.",
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "This is a starter post. The templates in this project show the basic patterns for querying and rendering EmDash content. Replace them with your own design.",
+									"text": "RobleLabs entrega infraestructura empresarial de verificación biométrica, SmartPOS Biométrico y Firma Electrónica Avanzada (FEA) para banca, telecomunicaciones, retail y sector público en Latinoamérica.",
 									"_key": "k1"
 								}
 							],
@@ -204,7 +193,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "What to do next",
+									"text": "Estándares y cumplimiento regulatorio",
 									"_key": "k3"
 								}
 							],
@@ -216,7 +205,56 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Open the admin panel to add content, or edit the Astro pages in src/pages to change how content is displayed.",
+									"text": "Nuestras soluciones operan con lectura NFC de cédula, validación Match on Card 1:1 y prueba de vida pasiva certificada NIST en menos de 5 segundos, cumpliendo con la Ley 19.799 y normativas KYC/AML vigentes.",
+									"_key": "k5"
+								}
+							],
+							"_key": "k4"
+						}
+					]
+				}
+			}
+		],
+		"posts": [
+			{
+				"id": "post-1",
+				"slug": "validacion-biometrica-match-on-card-5-segundos",
+				"status": "published",
+				"data": {
+					"title": "Cómo reducir el fraude en un 70% con Match on Card 1:1 y lectura NFC",
+					"excerpt": "Arquitectura de verificación presencial y remota en 5 segundos bajo estándares NIST y Ley 19.799.",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "La suplantación documental y los ataques de presentación exigen combinar lectura criptográfica del chip NFC de la cédula con prueba de vida pasiva y comparación biométrica 1:1.",
+									"_key": "k1"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Operación unificada en SmartPOS Biométrico y API",
+									"_key": "k3"
+								}
+							],
+							"_key": "k2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Con más de 400.000 terminales SmartPOS y una precisión certificada NIST de 99,8%, los equipos de prevención de fraude ejecutan onboarding y Firma Electrónica Avanzada (FEA) desde una única plataforma.",
 									"_key": "k5"
 								}
 							],
@@ -225,8 +263,8 @@
 					]
 				},
 				"taxonomies": {
-					"category": ["general"],
-					"tag": ["starter", "example"]
+					"category": ["biometria"],
+					"tag": ["smartpos", "fea", "nfc"]
 				}
 			}
 		]

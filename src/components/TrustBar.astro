@@ -1,0 +1,103 @@
+---
+const sectors = [
+	{ name: "Banca & FinTech", detail: "KYC / Prevención de fraude" },
+	{ name: "Telecomunicaciones", detail: "Activación presencial SmartPOS" },
+	{ name: "Retail Masivo", detail: "Match on Card en caja" },
+	{ name: "Notarías & Legal", detail: "Firma Electrónica Avanzada" },
+	{ name: "Seguros & Salud", detail: "Prueba de vida y mandato" },
+	{ name: "Sector Público", detail: "Ley 19.799 y cédula NFC" },
+];
+---
+
+<section class="rl-trust-bar" aria-label="Industrias que operan con RobleLabs">
+	<div class="rl-container rl-trust-inner">
+		<p class="rl-trust-label">CONFIANZA EMPRESARIAL EN INFRAESTRUCTURA CRÍTICA</p>
+		<div class="rl-trust-grid">
+			{
+				sectors.map((sector) => (
+					<div class="rl-trust-item">
+						<span class="rl-trust-mark" aria-hidden="true"></span>
+						<div>
+							<div class="rl-trust-name">{sector.name}</div>
+							<div class="rl-trust-detail">{sector.detail}</div>
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.rl-trust-bar {
+		background-color: var(--rl-canvas-light);
+		border-bottom: 1px solid var(--rl-border-subtle);
+		padding-block: 24px;
+	}
+
+	.rl-trust-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.rl-trust-label {
+		margin: 0;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-trust-grid {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.rl-trust-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		padding: 12px;
+		background-color: var(--rl-white);
+		border: 1px solid var(--rl-border-subtle);
+		border-radius: var(--radius-md);
+	}
+
+	.rl-trust-mark {
+		width: 8px;
+		height: 8px;
+		margin-top: 5px;
+		border-radius: 2px;
+		background-color: var(--rl-primary-red);
+		flex-shrink: 0;
+	}
+
+	.rl-trust-name {
+		font-size: 13px;
+		font-weight: 700;
+		line-height: 18px;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-trust-detail {
+		font-size: 12px;
+		line-height: 16px;
+		color: var(--rl-slate-gray);
+	}
+
+	@media (max-width: 1120px) {
+		.rl-trust-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.rl-trust-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 10px;
+		}
+	}
+</style>

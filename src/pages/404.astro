@@ -2,8 +2,48 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="Not Found">
-	<h1>Page not found</h1>
-	<p>The page you're looking for doesn't exist.</p>
-	<a href="/">Go home</a>
+<Base title="Página no encontrada">
+	<section class="rl-404">
+		<span class="rl-tag rl-tag--light">ERROR 404</span>
+		<h1 class="rl-404-title">Página no encontrada</h1>
+		<p class="rl-404-desc">
+			El recurso que buscas no existe o fue movido. Puedes volver al inicio o explorar nuestras publicaciones técnicas.
+		</p>
+		<div class="rl-404-actions">
+			<a href="/" class="rl-btn rl-btn--primary">Volver al inicio</a>
+			<a href="/posts" class="rl-btn rl-btn--secondary">Ir a Publicaciones</a>
+		</div>
+	</section>
 </Base>
+
+<style>
+	.rl-404 {
+		max-width: 600px;
+		margin: 40px auto;
+		padding: 40px;
+		background-color: var(--rl-canvas-light);
+		border: 1px solid var(--rl-border-subtle);
+		border-radius: var(--radius-lg);
+		text-align: left;
+	}
+
+	.rl-404-title {
+		margin: 14px 0 12px;
+		font-size: var(--text-h2);
+		line-height: var(--leading-h2);
+		letter-spacing: var(--tracking-h2);
+		font-weight: 700;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-404-desc {
+		margin: 0 0 24px;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-404-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+</style>

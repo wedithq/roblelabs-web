@@ -44,53 +44,285 @@ const categories = post.data.terms?.category ?? [];
 	image={seo.ogImage}
 	content={{ collection: "posts", id: post.data.id, slug }}
 >
-	<article>
-		{
-			post.data.featured_image && (
-				<div {...post.edit.featured_image}>
-					<Image image={post.data.featured_image} />
+	<div class="rl-article-layout">
+		<article class="rl-article">
+			<nav class="rl-breadcrumb" aria-label="Ruta de navegación">
+				<a href="/">Inicio</a>
+				<span aria-hidden="true">/</span>
+				<a href="/posts">Publicaciones</a>
+				{
+					categories.length > 0 && (
+						<>
+							<span aria-hidden="true">/</span>
+							<a href={`/category/${categories[0].slug}`}>{categories[0].label}</a>
+						</>
+					)
+				}
+			</nav>
+
+			<header class="rl-article-header">
+				{
+					categories.length > 0 && (
+						<div class="rl-article-cats">
+							{categories.map((c) => (
+								<a href={`/category/${c.slug}`} class="rl-tag rl-tag--light">
+									{c.label}
+								</a>
+							))}
+						</div>
+					)
+				}
+
+				<h1 class="rl-article-title" {...post.edit.title}>{post.data.title}</h1>
+
+				{
+					post.data.excerpt && (
+						<p class="rl-article-excerpt" {...post.edit.excerpt}>
+							{post.data.excerpt}
+						</p>
+					)
+				}
+
+				<div class="rl-article-meta">
+					{
+						post.data.publishedAt && (
+							<time datetime={post.data.publishedAt.toISOString()}>
+								Publicado el{" "}
+								{post.data.publishedAt.toLocaleDateString("es-CL", {
+									year: "numeric",
+									month: "long",
+									day: "numeric",
+								})}
+							</time>
+						)
+					}
 				</div>
-			)
-		}
+			</header>
 
-		<h1 {...post.edit.title}>{post.data.title}</h1>
+			{
+				post.data.featured_image && (
+					<div class="rl-article-hero-img" {...post.edit.featured_image}>
+						<Image image={post.data.featured_image} />
+					</div>
+				)
+			}
 
-		{
-			post.data.publishedAt && (
-				<time datetime={post.data.publishedAt.toISOString()}>
-					{post.data.publishedAt.toLocaleDateString("en-US", {
-						year: "numeric",
-						month: "long",
-						day: "numeric",
-					})}
-				</time>
-			)
-		}
+			<div class="rl-prose">
+				<PortableText value={post.data.content} />
+			</div>
 
-		{
-			categories.length > 0 && (
-				<div>
-					{categories.map((c) => (
-						<a href={`/category/${c.slug}`}>{c.label}</a>
-					))}
-				</div>
-			)
-		}
+			{
+				tags.length > 0 && (
+					<footer class="rl-article-tags">
+						<span class="rl-tags-label">Etiquetas:</span>
+						{tags.map((t) => (
+							<a href={`/tag/${t.slug}`} class="rl-tag-chip">
+								#{t.label}
+							</a>
+						))}
+					</footer>
+				)
+			}
+		</article>
 
-		<PortableText value={post.data.content} />
+		<aside class="rl-sidebar" aria-label="Barra lateral">
+			<div class="rl-sidebar-card rl-sidebar-cta">
+				<span class="rl-tag rl-tag--dark">SMARTPOS &amp; API</span>
+				<h2 class="rl-sidebar-cta-title">¿Implementando KYC o FEA?</h2>
+				<p class="rl-sidebar-cta-desc">
+					Evalúa Match on Card 1:1 y lectura NFC de cédula en 5 segundos con nuestro equipo técnico.
+				</p>
+				<a href="/#contacto" class="rl-btn rl-btn--primary rl-btn--sm" style="width:100%;">
+					Agenda una Demo
+				</a>
+			</div>
 
-		{
-			tags.length > 0 && (
-				<div>
-					{tags.map((t) => (
-						<a href={`/tag/${t.slug}`}>{t.label}</a>
-					))}
-				</div>
-			)
-		}
-	</article>
-
-	<aside>
-		<WidgetArea name="sidebar" />
-	</aside>
+			<div class="rl-sidebar-widgets">
+				<WidgetArea name="sidebar" />
+			</div>
+		</aside>
+	</div>
 </Base>
+
+<style>
+	.rl-article-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 320px;
+		gap: 48px;
+		align-items: start;
+	}
+
+	.rl-breadcrumb {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 13px;
+		color: var(--rl-slate-gray);
+		margin-bottom: 20px;
+	}
+
+	.rl-breadcrumb a:hover {
+		color: var(--rl-primary);
+	}
+
+	.rl-article-header {
+		margin-bottom: 28px;
+		padding-bottom: 24px;
+		border-bottom: 1px solid var(--rl-border-subtle);
+	}
+
+	.rl-article-cats {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-bottom: 14px;
+	}
+
+	.rl-article-title {
+		margin: 0 0 14px;
+		font-size: var(--text-display-lg);
+		line-height: var(--leading-display-lg);
+		letter-spacing: var(--tracking-display-lg);
+		font-weight: 700;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-article-excerpt {
+		margin: 0 0 16px;
+		font-size: 18px;
+		line-height: 28px;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-article-meta {
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-article-hero-img {
+		margin-bottom: 32px;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		border: 1px solid var(--rl-border-subtle);
+	}
+
+	.rl-article-hero-img :global(img) {
+		width: 100%;
+		height: auto;
+	}
+
+	.rl-article-tags {
+		margin-top: 40px;
+		padding-top: 24px;
+		border-top: 1px solid var(--rl-border-subtle);
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.rl-tags-label {
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--rl-deep-charcoal);
+		margin-right: 4px;
+	}
+
+	.rl-tag-chip {
+		font-size: 13px;
+		font-weight: 500;
+		padding: 4px 10px;
+		border-radius: var(--radius-sm);
+		background-color: var(--rl-canvas-light);
+		border: 1px solid var(--rl-border-subtle);
+		color: var(--rl-slate-gray);
+		transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+	}
+
+	.rl-tag-chip:hover {
+		border-color: var(--rl-primary-red);
+		color: var(--rl-primary);
+	}
+
+	.rl-sidebar {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		position: sticky;
+		top: 124px;
+	}
+
+	.rl-sidebar-card {
+		padding: 24px;
+		border-radius: var(--radius-lg);
+	}
+
+	.rl-sidebar-cta {
+		background-color: var(--rl-deep-charcoal);
+		color: var(--rl-white);
+		border: 1px solid var(--rl-dark-outline);
+	}
+
+	.rl-sidebar-cta-title {
+		margin: 14px 0 8px;
+		font-size: 19px;
+		line-height: 24px;
+		font-weight: 700;
+		color: var(--rl-white);
+	}
+
+	.rl-sidebar-cta-desc {
+		margin: 0 0 18px;
+		font-size: 14px;
+		line-height: 21px;
+		color: var(--rl-dark-muted);
+	}
+
+	.rl-sidebar-widgets {
+		padding: 22px;
+		background-color: var(--rl-canvas-light);
+		border: 1px solid var(--rl-border-subtle);
+		border-radius: var(--radius-lg);
+		font-size: 14px;
+	}
+
+	.rl-sidebar-widgets :global(h2),
+	.rl-sidebar-widgets :global(h3) {
+		margin: 0 0 12px;
+		font-size: 14px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-sidebar-widgets :global(ul) {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 20px;
+	}
+
+	.rl-sidebar-widgets :global(li) {
+		padding-block: 6px;
+		border-bottom: 1px solid var(--rl-border-subtle);
+	}
+
+	.rl-sidebar-widgets :global(a:hover) {
+		color: var(--rl-primary);
+	}
+
+	@media (max-width: 960px) {
+		.rl-article-layout {
+			grid-template-columns: 1fr;
+			gap: 36px;
+		}
+		.rl-article-title {
+			font-size: var(--text-display-mobile);
+			line-height: var(--leading-display-mobile);
+		}
+		.rl-sidebar {
+			position: static;
+		}
+	}
+</style>

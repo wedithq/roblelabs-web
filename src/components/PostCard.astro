@@ -1,0 +1,207 @@
+---
+import { Image } from "emdash/ui";
+import type { Post } from "../../emdash-env";
+
+interface TagItem {
+	slug: string;
+	label: string;
+}
+
+interface Props {
+	post: {
+		id: string;
+		data: Post;
+		edit: Record<string, Record<string, string>>;
+	};
+	tags?: TagItem[];
+}
+
+const { post, tags = [] } = Astro.props;
+---
+
+<article class="rl-post-card">
+	<a href={`/posts/${post.id}`} class="rl-post-media">
+		{
+			post.data.featured_image ? (
+				<div class="rl-post-img-wrap" {...post.edit.featured_image}>
+					<Image image={post.data.featured_image} />
+				</div>
+			) : (
+				<div class="rl-post-placeholder" aria-hidden="true">
+					<span class="rl-mono">ROBLELABS // INSIGHTS</span>
+				</div>
+			)
+		}
+	</a>
+
+	<div class="rl-post-body">
+		<div class="rl-post-meta">
+			{
+				post.data.publishedAt && (
+					<time datetime={post.data.publishedAt.toISOString()} class="rl-post-date">
+						{post.data.publishedAt.toLocaleDateString("es-CL", {
+							year: "numeric",
+							month: "long",
+							day: "numeric",
+						})}
+					</time>
+				)
+			}
+			{
+				tags.length > 0 && (
+					<div class="rl-post-tags">
+						{tags.slice(0, 2).map((t) => (
+							<a href={`/tag/${t.slug}`} class="rl-post-tag">
+								{t.label}
+							</a>
+						))}
+					</div>
+				)
+			}
+		</div>
+
+		<h3 class="rl-post-title" {...post.edit.title}>
+			<a href={`/posts/${post.id}`}>{post.data.title}</a>
+		</h3>
+
+		{
+			post.data.excerpt && (
+				<p class="rl-post-excerpt" {...post.edit.excerpt}>
+					{post.data.excerpt}
+				</p>
+			)
+		}
+
+		<a href={`/posts/${post.id}`} class="rl-post-readmore">
+			Leer artículo
+			<span class="rl-post-arrow" aria-hidden="true">→</span>
+		</a>
+	</div>
+</article>
+
+<style>
+	.rl-post-card {
+		background-color: var(--rl-white);
+		border: 1px solid var(--rl-border-subtle);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		transition:
+			transform var(--dur-fast) var(--ease-out),
+			box-shadow var(--dur-fast) var(--ease-out),
+			border-color var(--dur-fast) var(--ease-out);
+	}
+
+	.rl-post-card:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-card);
+		border-color: #cbd5e1;
+	}
+
+	.rl-post-media {
+		display: block;
+		aspect-ratio: 16 / 9;
+		background-color: var(--rl-soft-neutral);
+		border-bottom: 1px solid var(--rl-border-subtle);
+		overflow: hidden;
+	}
+
+	.rl-post-img-wrap {
+		width: 100%;
+		height: 100%;
+	}
+
+	.rl-post-img-wrap :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.rl-post-placeholder {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: linear-gradient(135deg, #1e2229 0%, #272c35 100%);
+		color: var(--rl-dark-muted);
+		letter-spacing: 0.08em;
+	}
+
+	.rl-post-body {
+		padding: 22px 24px 24px;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		gap: 10px;
+	}
+
+	.rl-post-meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		flex-wrap: wrap;
+	}
+
+	.rl-post-date {
+		font-size: 12px;
+		font-weight: 500;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-post-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.rl-post-tag {
+		font-size: 11px;
+		font-weight: 600;
+		padding: 2px 8px;
+		border-radius: var(--radius-sm);
+		background-color: var(--rl-primary-95);
+		color: var(--rl-primary);
+	}
+
+	.rl-post-title {
+		margin: 0;
+		font-size: 20px;
+		line-height: 26px;
+		font-weight: 700;
+		letter-spacing: -0.3px;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-post-title a:hover {
+		color: var(--rl-primary);
+	}
+
+	.rl-post-excerpt {
+		margin: 0;
+		font-size: 14px;
+		line-height: 22px;
+		color: var(--rl-slate-gray);
+		flex: 1;
+	}
+
+	.rl-post-readmore {
+		margin-top: 6px;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 14px;
+		font-weight: 700;
+		color: var(--rl-primary);
+	}
+
+	.rl-post-arrow {
+		transition: transform var(--dur-fast) var(--ease-out);
+	}
+
+	.rl-post-card:hover .rl-post-arrow {
+		transform: translateX(4px);
+	}
+</style>

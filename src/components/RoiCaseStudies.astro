@@ -1,0 +1,203 @@
+---
+const roiStrips = [
+	{
+		metric: "70%",
+		title: "Reducción en tasa de fraude",
+		detail: "Bloqueo en tiempo real de cédulas adulteradas y ataques de suplantación facial en originación.",
+		tone: "primary",
+	},
+	{
+		metric: "5 seg",
+		title: "Validación biométrica + NFC",
+		detail: "Captura documental, lectura de chip y Match on Card 1:1 en una sola interacción fluida.",
+		tone: "success",
+	},
+	{
+		metric: "99,8%",
+		title: "Precisión certificada NIST",
+		detail: "Motor biométrico auditado con baja tasa de falsos rechazos para máxima conversión.",
+		tone: "secondary",
+	},
+];
+---
+
+<section id="casos-exito" class="rl-roi-band">
+	<div class="rl-container">
+		<div class="rl-roi-layout">
+			<div class="rl-roi-quote-col">
+				<span class="rl-tag rl-tag--light">CASOS DE ÉXITO · IMPACTO MEDIBLE</span>
+				<h2 class="rl-roi-heading">
+					Resultados verificados en banca, telecomunicaciones y retail de alto volumen
+				</h2>
+				<blockquote class="rl-roi-quote">
+					<p>
+						“Al unificar la lectura NFC y Match on Card 1:1 con SmartPOS Biométrico en nuestra red de sucursales, redujimos los tiempos de acreditación a 5 segundos y bajamos el fraude documental en un 70% durante el primer trimestre.”
+					</p>
+					<footer class="rl-roi-cite">
+						<strong>Gerencia de Prevención de Fraude y Operaciones</strong>
+						<span>Institución Financiera Regulada · Chile</span>
+					</footer>
+				</blockquote>
+			</div>
+
+			<div class="rl-roi-strips">
+				{
+					roiStrips.map((strip) => (
+						<div class:list={["rl-roi-strip", `rl-roi-strip--${strip.tone}`]}>
+							<div class="rl-roi-metric">{strip.metric}</div>
+							<div class="rl-roi-copy">
+								<h3 class="rl-roi-strip-title">{strip.title}</h3>
+								<p class="rl-roi-strip-detail">{strip.detail}</p>
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.rl-roi-band {
+		background-color: var(--rl-white);
+		border-bottom: 1px solid var(--rl-border-subtle);
+		padding-block: 72px;
+	}
+
+	.rl-roi-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 40px;
+		align-items: center;
+	}
+
+	.rl-roi-heading {
+		margin: 16px 0 22px;
+		font-size: var(--text-h2);
+		line-height: var(--leading-h2);
+		letter-spacing: var(--tracking-h2);
+		font-weight: 700;
+		color: var(--rl-dark-corporate);
+	}
+
+	.rl-roi-quote {
+		margin: 0;
+		padding: 24px;
+		background-color: var(--rl-canvas-light);
+		border: 1px solid var(--rl-border-subtle);
+		border-left: 3px solid var(--rl-primary-red);
+		border-radius: var(--radius-md);
+	}
+
+	.rl-roi-quote p {
+		margin: 0 0 16px;
+		font-size: 16px;
+		line-height: 26px;
+		color: var(--rl-deep-charcoal);
+		font-weight: 500;
+	}
+
+	.rl-roi-cite {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		font-size: 13px;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-roi-cite strong {
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-roi-strips {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.rl-roi-strip {
+		display: grid;
+		grid-template-columns: 112px minmax(0, 1fr);
+		align-items: center;
+		gap: 20px;
+		padding: 22px 24px;
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--rl-border-subtle);
+		transition:
+			transform var(--dur-fast) var(--ease-out),
+			box-shadow var(--dur-fast) var(--ease-out);
+	}
+
+	.rl-roi-strip:hover {
+		transform: translateY(-1px);
+		box-shadow: var(--shadow-card);
+	}
+
+	.rl-roi-strip--primary {
+		background-color: var(--rl-primary-95);
+		border-color: rgba(230, 35, 55, 0.2);
+	}
+
+	.rl-roi-strip--success {
+		background-color: #ecfdf5;
+		border-color: rgba(16, 185, 129, 0.25);
+	}
+
+	.rl-roi-strip--secondary {
+		background-color: var(--rl-secondary-95);
+		border-color: rgba(103, 66, 48, 0.2);
+	}
+
+	.rl-roi-metric {
+		font-size: 34px;
+		line-height: 38px;
+		letter-spacing: -0.8px;
+		font-weight: 700;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-roi-strip--primary .rl-roi-metric {
+		color: var(--rl-primary);
+	}
+
+	.rl-roi-strip--success .rl-roi-metric {
+		color: #047857;
+	}
+
+	.rl-roi-strip--secondary .rl-roi-metric {
+		color: var(--rl-dark-corporate);
+	}
+
+	.rl-roi-strip-title {
+		margin: 0 0 4px;
+		font-size: 17px;
+		line-height: 22px;
+		font-weight: 700;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-roi-strip-detail {
+		margin: 0;
+		font-size: 14px;
+		line-height: 20px;
+		color: var(--rl-slate-gray);
+	}
+
+	@media (max-width: 900px) {
+		.rl-roi-band {
+			padding-block: 56px;
+		}
+		.rl-roi-layout {
+			grid-template-columns: 1fr;
+			gap: 28px;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.rl-roi-strip {
+			grid-template-columns: 1fr;
+			gap: 8px;
+			padding: 18px;
+		}
+	}
+</style>

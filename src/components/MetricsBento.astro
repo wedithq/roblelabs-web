@@ -1,0 +1,202 @@
+---
+---
+
+<section id="metricas" class="rl-bento-band">
+	<div class="rl-container">
+		<div class="rl-bento-header">
+			<span class="rl-tag rl-tag--dark">ARQUITECTURA Y TELEMETRÍA</span>
+			<h2 class="rl-bento-title">
+				Diseñado para cumplimiento regulatorio y operación a escala nacional
+			</h2>
+		</div>
+
+		<div class="rl-bento-grid">
+			<!-- Large Featured Tile -->
+			<article class="rl-bento-tile rl-bento-tile--wide">
+				<div class="rl-bento-top">
+					<span class="rl-mono rl-bento-code">TERMINAL NETWORK · SMARTPOS</span>
+					<span class="rl-bento-pill">Activo LATAM</span>
+				</div>
+				<div class="rl-bento-big-stat">400K+</div>
+				<h3 class="rl-bento-tile-title">Dispositivos SmartPOS y puntos biométricos</h3>
+				<p class="rl-bento-tile-desc">
+					Operación continua en puntos de venta, cajas bancarias y sucursales remotas con monitoreo centralizado, actualización OTA y captura dactilar + NFC en un mismo flujo.
+				</p>
+			</article>
+
+			<!-- NIST Accuracy Tile -->
+			<article class="rl-bento-tile">
+				<span class="rl-mono rl-bento-code">NIST FRVT / PAD</span>
+				<div class="rl-bento-stat">99,8%</div>
+				<h3 class="rl-bento-tile-title">Precisión biométrica y prueba de vida</h3>
+				<p class="rl-bento-tile-desc">
+					Validación facial pasiva y Match on Card 1:1 resistente a máscaras, pantallas y ataques de inyección de video.
+				</p>
+			</article>
+
+			<!-- 5 sec NFC Tile -->
+			<article class="rl-bento-tile">
+				<span class="rl-mono rl-bento-code">NFC + FEA PIPELINE</span>
+				<div class="rl-bento-stat">5 seg</div>
+				<h3 class="rl-bento-tile-title">Lectura NFC y firma avanzada</h3>
+				<p class="rl-bento-tile-desc">
+					Verificación criptográfica del documento y emisión de Firma Electrónica Avanzada (Ley 19.799) sin pasos redundantes.
+				</p>
+			</article>
+
+			<!-- API Telemetry Tile -->
+			<article class="rl-bento-tile rl-bento-tile--api">
+				<div class="rl-bento-top">
+					<span class="rl-mono rl-bento-code">POST /v2/identity/verify-match</span>
+					<span class="rl-bento-status">200 OK · 184 ms</span>
+				</div>
+				<pre class="rl-bento-pre rl-mono"><code>{`{
+  "rut": "18.452.910-4",
+  "method": "match_on_card_1_1",
+  "nfc_chip_valid": true,
+  "liveness_score": 0.998,
+  "fea_ley_19799": "authorized"
+}`}</code></pre>
+			</article>
+		</div>
+	</div>
+</section>
+
+<style>
+	.rl-bento-band {
+		background-color: var(--rl-deep-charcoal);
+		color: var(--rl-white);
+		padding-block: 72px;
+	}
+
+	.rl-bento-header {
+		max-width: 720px;
+		margin-bottom: 36px;
+	}
+
+	.rl-bento-title {
+		margin: 14px 0 0;
+		font-size: var(--text-h2);
+		line-height: var(--leading-h2);
+		letter-spacing: var(--tracking-h2);
+		font-weight: 700;
+		color: var(--rl-white);
+	}
+
+	.rl-bento-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.rl-bento-tile {
+		background-color: var(--rl-dark-surface-container);
+		border: 1px solid var(--rl-dark-card-outline);
+		border-radius: var(--radius-lg);
+		padding: 28px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		transition:
+			border-color var(--dur-fast) var(--ease-out),
+			transform var(--dur-fast) var(--ease-out);
+	}
+
+	.rl-bento-tile:hover {
+		border-color: var(--rl-dark-card-outline-hover);
+		transform: translateY(-2px);
+	}
+
+	.rl-bento-tile--wide {
+		grid-column: span 2;
+	}
+
+	.rl-bento-tile--api {
+		grid-column: span 2;
+		justify-content: space-between;
+	}
+
+	.rl-bento-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	.rl-bento-code {
+		color: var(--rl-dark-primary);
+		letter-spacing: 0.04em;
+	}
+
+	.rl-bento-pill {
+		font-size: 11px;
+		font-weight: 600;
+		padding: 3px 9px;
+		border-radius: var(--radius-sm);
+		background-color: rgba(16, 185, 129, 0.16);
+		color: #6ee7b7;
+	}
+
+	.rl-bento-status {
+		font-family: var(--font-mono);
+		font-size: 12px;
+		color: #6ee7b7;
+	}
+
+	.rl-bento-big-stat {
+		font-size: 52px;
+		line-height: 56px;
+		letter-spacing: -1.4px;
+		font-weight: 700;
+		color: var(--rl-white);
+		margin-top: 6px;
+	}
+
+	.rl-bento-stat {
+		font-size: 40px;
+		line-height: 44px;
+		letter-spacing: -1px;
+		font-weight: 700;
+		color: var(--rl-white);
+		margin-top: 4px;
+	}
+
+	.rl-bento-tile-title {
+		margin: 0;
+		font-size: 19px;
+		line-height: 25px;
+		font-weight: 600;
+		color: var(--rl-white);
+	}
+
+	.rl-bento-tile-desc {
+		margin: 0;
+		font-size: 14px;
+		line-height: 22px;
+		color: var(--rl-dark-muted);
+	}
+
+	.rl-bento-pre {
+		margin: 8px 0 0;
+		padding: 16px 18px;
+		border-radius: var(--radius-md);
+		background-color: var(--rl-deep-charcoal);
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		color: #e2e8f0;
+		overflow-x: auto;
+	}
+
+	@media (max-width: 960px) {
+		.rl-bento-band {
+			padding-block: 56px;
+		}
+		.rl-bento-grid {
+			grid-template-columns: 1fr;
+		}
+		.rl-bento-tile--wide,
+		.rl-bento-tile--api {
+			grid-column: span 1;
+		}
+	}
+</style>

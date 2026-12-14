@@ -1,50 +1,256 @@
 ---
-import { getEmDashCollection, getSiteSettings } from "emdash";
-import { Image } from "emdash/ui";
+import {
+	getEmDashCollection,
+	getSiteSettingsWithCacheHint,
+	getTermsForEntries,
+} from "emdash";
 import Base from "../layouts/Base.astro";
+import HeroOrbital from "../components/HeroOrbital.astro";
+import TrustBar from "../components/TrustBar.astro";
+import PlatformSuites from "../components/PlatformSuites.astro";
+import RoiCaseStudies from "../components/RoiCaseStudies.astro";
+import MetricsBento from "../components/MetricsBento.astro";
+import PostCard from "../components/PostCard.astro";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
 
-const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
-	orderBy: { published_at: "desc" },
-	limit: 10,
-});
+const [{ entries: posts, cacheHint: postsCacheHint }, settingsResult] =
+	await Promise.all([
+		getEmDashCollection("posts", {
+			orderBy: { published_at: "desc" },
+			limit: 3,
+		}),
+		getSiteSettingsWithCacheHint(),
+	]);
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(postsCacheHint);
+	Astro.cache.set(settingsResult.cacheHint);
+}
+
+const tagsByEntry =
+	posts.length > 0
+		? await getTermsForEntries(
+				"posts",
+				posts.map((p) => p.data.id),
+				"tag",
+			)
+		: new Map();
+
 const { siteTitle, siteTagline } = resolveStarterSiteIdentity(
-	await getSiteSettings(),
+	settingsResult.data,
 );
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<Base title={siteTitle} description={siteTagline}>
-	<h1>Recent Posts</h1>
+<Base title={siteTitle} description={siteTagline} fullBleed>
+	<HeroOrbital />
+	<TrustBar />
+	<PlatformSuites />
+	<RoiCaseStudies />
+	<MetricsBento />
 
-	{
-		posts.length === 0 ? (
-			<p>
-				No posts yet. <a href="/_emdash/admin/content/posts/new">Create one</a>.
-			</p>
-		) : (
-			<ul>
-				{posts.map((post) => (
-					<li>
-						<a href={`/posts/${post.id}`}>
-							{post.data.featured_image && (
-								<div {...post.edit.featured_image}><Image image={post.data.featured_image} /></div>
-							)}
-							<h2 {...post.edit.title}>{post.data.title}</h2>
-						</a>
-						{post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
-						{post.data.publishedAt && (
-							<time datetime={post.data.publishedAt.toISOString()}>
-								{post.data.publishedAt.toLocaleDateString("en-US", {
-									year: "numeric",
-									month: "long",
-									day: "numeric",
-								})}
-							</time>
-						)}
-					</li>
-				))}
-			</ul>
-		)
-	}
+	<!-- Publicaciones y Cumplimiento -->
+	<section class="rl-insights-band" aria-labelledby="insights-heading">
+		<div class="rl-container">
+			<div class="rl-insights-head">
+				<div>
+					<span class="rl-tag rl-tag--light">CONOCIMIENTO Y REGULACIÓN</span>
+					<h2 id="insights-heading" class="rl-insights-title">
+						Publicaciones sobre biometría, KYC y cumplimiento
+					</h2>
+				</div>
+				<a href="/posts" class="rl-btn rl-btn--secondary">
+					Ver todas las publicaciones →
+				</a>
+			</div>
+
+			{
+				posts.length === 0 ? (
+					<div class="rl-empty-posts">
+						<div>
+							<h3 class="rl-empty-title">
+								Aún no hay publicaciones publicadas en el portal
+							</h3>
+							<p class="rl-empty-desc">
+								Publica guías de implementación, notas regulatorias (Ley 19.799, NIST) y casos de uso desde el administrador de EmDash.
+							</p>
+						</div>
+						<div class="rl-empty-actions">
+							<a href="/_emdash/admin/content/posts/new" class="rl-btn rl-btn--primary">
+								Crear publicación
+							</a>
+							<a href="/posts" class="rl-btn rl-btn--secondary">
+								Ir al archivo
+							</a>
+						</div>
+					</div>
+				) : (
+					<div class="rl-posts-grid">
+						{posts.map((post) => (
+							<PostCard
+								post={post}
+								tags={tagsByEntry.get(post.data.id) ?? []}
+							/>
+						))}
+					</div>
+				)
+			}
+		</div>
+	</section>
+
+	<!-- CTA Final -->
+	<section id="contacto" class="rl-cta-band">
+		<div class="rl-container">
+			<div class="rl-cta-box">
+				<div class="rl-cta-copy">
+					<span class="rl-tag rl-tag--light">DESPLIEGUE EMPRESARIAL</span>
+					<h2 class="rl-cta-title">
+						Lleva la validación biométrica y FEA a tu operación en días
+					</h2>
+					<p class="rl-cta-desc">
+						Agenda una demostración técnica con nuestro equipo de arquitectura para evaluar SmartPOS Biométrico, Match on Card 1:1 y nuestra API REST en tu flujo actual.
+					</p>
+				</div>
+				<div class="rl-cta-actions">
+					<a href="/about" class="rl-btn rl-btn--primary">
+						Agenda una Demo
+					</a>
+					<a
+						href="https://roblelabs.cl"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="rl-btn rl-btn--outline-brand"
+					>
+						Hablar por WhatsApp
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
 </Base>
+
+<style>
+	.rl-insights-band {
+		background-color: var(--rl-canvas-light);
+		border-bottom: 1px solid var(--rl-border-subtle);
+		padding-block: 72px;
+	}
+
+	.rl-insights-head {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 24px;
+		flex-wrap: wrap;
+		margin-bottom: 36px;
+	}
+
+	.rl-insights-title {
+		margin: 14px 0 0;
+		font-size: var(--text-h2);
+		line-height: var(--leading-h2);
+		letter-spacing: var(--tracking-h2);
+		font-weight: 700;
+		color: var(--rl-dark-corporate);
+	}
+
+	.rl-posts-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 24px;
+	}
+
+	.rl-empty-posts {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		flex-wrap: wrap;
+		padding: 32px;
+		background-color: var(--rl-white);
+		border: 1px solid var(--rl-border-subtle);
+		border-radius: var(--radius-lg);
+	}
+
+	.rl-empty-title {
+		margin: 0 0 6px;
+		font-size: var(--text-h3);
+		line-height: var(--leading-h3);
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-empty-desc {
+		margin: 0;
+		font-size: 15px;
+		color: var(--rl-slate-gray);
+		max-width: 620px;
+	}
+
+	.rl-empty-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.rl-cta-band {
+		background-color: var(--rl-white);
+		padding-block: 64px 72px;
+	}
+
+	.rl-cta-box {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 32px;
+		flex-wrap: wrap;
+		padding: 40px;
+		background-color: var(--rl-canvas-light);
+		border: 1px solid var(--rl-border-subtle);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+	}
+
+	.rl-cta-copy {
+		max-width: 660px;
+	}
+
+	.rl-cta-title {
+		margin: 14px 0 10px;
+		font-size: var(--text-h2);
+		line-height: var(--leading-h2);
+		letter-spacing: var(--tracking-h2);
+		font-weight: 700;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-cta-desc {
+		margin: 0;
+		font-size: var(--text-body);
+		line-height: var(--leading-body);
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	@media (max-width: 960px) {
+		.rl-insights-band,
+		.rl-cta-band {
+			padding-block: 56px;
+		}
+		.rl-posts-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.rl-posts-grid {
+			grid-template-columns: 1fr;
+		}
+		.rl-cta-box {
+			padding: 26px 20px;
+		}
+	}
+</style>

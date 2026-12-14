@@ -12,8 +12,9 @@ export interface StarterSiteIdentitySettings {
 	favicon?: MediaReference;
 }
 
-const DEFAULT_SITE_TITLE = "My Site";
-const DEFAULT_SITE_TAGLINE = "Built with EmDash";
+const DEFAULT_SITE_TITLE = "RobleLabs";
+const DEFAULT_SITE_TAGLINE =
+	"Verificación biométrica, SmartPOS y firma electrónica avanzada para empresas en Latinoamérica.";
 
 export function resolveStarterSiteIdentity(settings?: StarterSiteIdentitySettings) {
 	return {

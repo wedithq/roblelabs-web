@@ -1,0 +1,508 @@
+---
+import LiveSearch from "emdash/ui/search";
+import type { MediaReference } from "../utils/site-identity";
+
+export interface NavMenuItem {
+	id: string;
+	label: string;
+	url: string;
+	target?: string;
+	children?: NavMenuItem[];
+}
+
+interface Props {
+	siteTitle: string;
+	siteLogo: MediaReference | null;
+	menuItems: NavMenuItem[];
+	currentPath: string;
+}
+
+const { siteTitle, siteLogo, menuItems, currentPath } = Astro.props;
+
+const utilityLinks = [
+	{ label: "Documentación API", href: "/#plataforma" },
+	{ label: "Soporte", href: "/#contacto" },
+	{ label: "Trust Center", href: "/#metricas" },
+	{ label: "Iniciar Sesión", href: "/_emdash/admin" },
+];
+---
+
+<header class="rl-header">
+	<!-- Tier 1: Utility Top Bar (#1E2229) -->
+	<div class="rl-utility-bar">
+		<div class="rl-container rl-utility-inner">
+			<div class="rl-utility-status">
+				<span class="rl-status-dot" aria-hidden="true"></span>
+				<span class="rl-mono">NIST 99,8% · Ley 19.799</span>
+			</div>
+			<nav class="rl-utility-nav" aria-label="Navegación técnica y de soporte">
+				{
+					utilityLinks.map((link) => (
+						<a href={link.href} class="rl-utility-link">
+							{link.label}
+						</a>
+					))
+				}
+				<span class="rl-region-pill" aria-label="Región activa: Latinoamérica (ES)">
+					<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<circle cx="12" cy="12" r="10" />
+						<path d="M2 12h20" />
+						<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+					</svg>
+					Latinoamérica (ES)
+				</span>
+			</nav>
+		</div>
+	</div>
+
+	<!-- Tier 2: Main Enterprise Navigation (#FFFFFF) -->
+	<div class="rl-main-nav-bar">
+		<div class="rl-container rl-main-nav-inner">
+			<a href="/" class="rl-brand" aria-label={`${siteTitle} — Inicio`}>
+				{
+					siteLogo ? (
+						<img
+							src={siteLogo.url}
+							alt={siteLogo.alt || siteTitle}
+							class="rl-brand-img"
+						/>
+					) : (
+						<span class="rl-brand-mark" aria-hidden="true">
+							<svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+								<rect width="32" height="32" rx="8" fill="#1E2229" />
+								<circle cx="16" cy="16" r="9.5" stroke="#E62337" stroke-width="2" stroke-dasharray="38 14" />
+								<circle cx="16" cy="16" r="4.5" stroke="#FFFFFF" stroke-width="1.75" />
+								<circle cx="16" cy="16" r="1.75" fill="#E62337" />
+							</svg>
+						</span>
+					)
+				}
+				<span class="rl-brand-text">
+					<span class="rl-brand-name">{siteTitle}</span>
+					<span class="rl-brand-sub">Biometric Identity</span>
+				</span>
+			</a>
+
+			<nav class="rl-primary-nav" aria-label="Navegación principal">
+				<ul class="rl-nav-list">
+					{
+						menuItems.map((item) => {
+							const isActive =
+								item.url === "/"
+									? currentPath === "/"
+									: currentPath.startsWith(item.url) && item.url !== "#";
+							const hasChildren = Boolean(item.children && item.children.length > 0);
+							return (
+								<li class:list={["rl-nav-item", { "has-dropdown": hasChildren }]}>
+									<a
+										href={item.url}
+										target={item.target}
+										rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+										class:list={["rl-nav-link", { "is-active": isActive }]}
+									>
+										{item.label}
+										{hasChildren && (
+											<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+												<path d="m6 9 6 6 6-6" />
+											</svg>
+										)}
+									</a>
+									{hasChildren && (
+										<ul class="rl-dropdown">
+											{item.children!.map((child) => (
+												<li>
+													<a
+														href={child.url}
+														target={child.target}
+														rel={child.target === "_blank" ? "noopener noreferrer" : undefined}
+														class="rl-dropdown-link"
+													>
+														{child.label}
+													</a>
+												</li>
+											))}
+										</ul>
+									)}
+								</li>
+							);
+						})
+					}
+				</ul>
+			</nav>
+
+			<div class="rl-nav-actions">
+				<div class="rl-header-search">
+					<LiveSearch placeholder="Buscar..." collections={["posts", "pages"]} />
+				</div>
+				<a href="/#contacto" class="rl-btn rl-btn--primary rl-btn--sm">
+					Agenda una Demo
+				</a>
+				<button
+					type="button"
+					class="rl-mobile-toggle"
+					aria-expanded="false"
+					aria-controls="rl-mobile-drawer"
+					aria-label="Abrir menú de navegación"
+					data-rl-menu-toggle
+				>
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<path d="M4 6h16M4 12h16M4 18h16" />
+					</svg>
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Mobile Navigation Drawer -->
+	<div id="rl-mobile-drawer" class="rl-mobile-drawer" hidden data-rl-mobile-drawer>
+		<div class="rl-container rl-mobile-inner">
+			<div class="rl-mobile-search">
+				<LiveSearch placeholder="Buscar en RobleLabs..." collections={["posts", "pages"]} />
+			</div>
+			<ul class="rl-mobile-list">
+				{
+					menuItems.map((item) => (
+						<li>
+							<a
+								href={item.url}
+								target={item.target}
+								rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+								class="rl-mobile-link"
+							>
+								{item.label}
+							</a>
+							{item.children && item.children.length > 0 && (
+								<ul class="rl-mobile-sublist">
+									{item.children.map((child) => (
+										<li>
+											<a href={child.url} class="rl-mobile-sublink">
+												{child.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							)}
+						</li>
+					))
+				}
+			</ul>
+			<div class="rl-mobile-footer">
+				<a href="/#contacto" class="rl-btn rl-btn--primary" style="width:100%;">
+					Agenda una Demo
+				</a>
+				<a href="/_emdash/admin" class="rl-btn rl-btn--secondary" style="width:100%;">
+					Iniciar Sesión
+				</a>
+			</div>
+		</div>
+	</div>
+</header>
+
+<script is:inline>
+	(() => {
+		const btn = document.querySelector("[data-rl-menu-toggle]");
+		const drawer = document.querySelector("[data-rl-mobile-drawer]");
+		if (!btn || !drawer) return;
+		btn.addEventListener("click", () => {
+			const expanded = btn.getAttribute("aria-expanded") === "true";
+			btn.setAttribute("aria-expanded", String(!expanded));
+			if (expanded) {
+				drawer.setAttribute("hidden", "");
+			} else {
+				drawer.removeAttribute("hidden");
+			}
+		});
+	})();
+</script>
+
+<style>
+	.rl-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background-color: var(--rl-white);
+	}
+
+	/* Tier 1 */
+	.rl-utility-bar {
+		background-color: var(--rl-deep-charcoal);
+		color: var(--rl-dark-muted);
+		font-size: 12px;
+		line-height: 16px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	.rl-utility-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: 36px;
+		gap: 16px;
+	}
+
+	.rl-utility-status {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--rl-dark-muted);
+	}
+
+	.rl-status-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: var(--radius-full);
+		background-color: var(--rl-success);
+		box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+	}
+
+	.rl-utility-nav {
+		display: flex;
+		align-items: center;
+		gap: 20px;
+	}
+
+	.rl-utility-link {
+		color: var(--rl-dark-muted);
+		font-weight: 500;
+		transition: color var(--dur-fast) var(--ease-out);
+	}
+
+	.rl-utility-link:hover {
+		color: var(--rl-white);
+	}
+
+	.rl-region-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 3px 8px;
+		border-radius: var(--radius-sm);
+		background-color: var(--rl-dark-surface-container);
+		border: 1px solid var(--rl-dark-outline);
+		color: var(--rl-white);
+		font-weight: 500;
+	}
+
+	/* Tier 2 */
+	.rl-main-nav-bar {
+		background-color: var(--rl-white);
+		border-bottom: 1px solid var(--rl-border-subtle);
+	}
+
+	.rl-main-nav-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		min-height: 72px;
+	}
+
+	.rl-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		flex-shrink: 0;
+	}
+
+	.rl-brand-img {
+		height: 36px;
+		width: auto;
+	}
+
+	.rl-brand-mark {
+		display: inline-flex;
+		flex-shrink: 0;
+	}
+
+	.rl-brand-text {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.1;
+	}
+
+	.rl-brand-name {
+		font-size: 18px;
+		font-weight: 700;
+		letter-spacing: -0.4px;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-brand-sub {
+		font-size: 10px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-primary-nav {
+		display: flex;
+		align-items: center;
+		flex: 1;
+		justify-content: center;
+	}
+
+	.rl-nav-list {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.rl-nav-item {
+		position: relative;
+	}
+
+	.rl-nav-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 8px 12px;
+		font-size: 14px;
+		font-weight: 500;
+		color: var(--rl-slate-gray);
+		border-radius: var(--radius-sm);
+		transition:
+			color var(--dur-fast) var(--ease-out),
+			background-color var(--dur-fast) var(--ease-out);
+	}
+
+	.rl-nav-link:hover,
+	.rl-nav-link.is-active {
+		color: var(--rl-deep-charcoal);
+		background-color: var(--rl-canvas-light);
+	}
+
+	.rl-nav-link.is-active {
+		font-weight: 600;
+		color: var(--rl-primary);
+	}
+
+	.rl-dropdown {
+		position: absolute;
+		top: calc(100% + 6px);
+		left: 0;
+		min-width: 220px;
+		padding: 8px;
+		margin: 0;
+		list-style: none;
+		background-color: var(--rl-white);
+		border: 1px solid var(--rl-border-subtle);
+		border-radius: var(--radius-md);
+		box-shadow: var(--shadow-card);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(4px);
+		transition:
+			opacity var(--dur-fast) var(--ease-out),
+			transform var(--dur-fast) var(--ease-out),
+			visibility var(--dur-fast);
+	}
+
+	.rl-nav-item.has-dropdown:hover .rl-dropdown,
+	.rl-nav-item.has-dropdown:focus-within .rl-dropdown {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+	}
+
+	.rl-dropdown-link {
+		display: block;
+		padding: 8px 12px;
+		font-size: 14px;
+		color: var(--rl-slate-gray);
+		border-radius: var(--radius-sm);
+		transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+	}
+
+	.rl-dropdown-link:hover {
+		background-color: var(--rl-canvas-light);
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-nav-actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-shrink: 0;
+	}
+
+	.rl-mobile-toggle {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border: 1px solid var(--rl-border-subtle);
+		border-radius: var(--radius-sm);
+		background-color: var(--rl-white);
+		color: var(--rl-deep-charcoal);
+		cursor: pointer;
+	}
+
+	.rl-mobile-drawer {
+		background-color: var(--rl-white);
+		border-bottom: 1px solid var(--rl-border-subtle);
+		padding-block: 16px 24px;
+	}
+
+	.rl-mobile-search {
+		margin-bottom: 16px;
+	}
+
+	.rl-mobile-list {
+		list-style: none;
+		margin: 0 0 20px;
+		padding: 0;
+		border-top: 1px solid var(--rl-border-subtle);
+	}
+
+	.rl-mobile-link {
+		display: block;
+		padding: 12px 4px;
+		font-size: 15px;
+		font-weight: 600;
+		color: var(--rl-deep-charcoal);
+		border-bottom: 1px solid var(--rl-border-subtle);
+	}
+
+	.rl-mobile-sublist {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 8px 16px;
+	}
+
+	.rl-mobile-sublink {
+		display: block;
+		padding: 8px 4px;
+		font-size: 14px;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-mobile-footer {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	@media (max-width: 1060px) {
+		.rl-header-search {
+			display: none;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.rl-utility-bar {
+			display: none;
+		}
+		.rl-primary-nav,
+		.rl-nav-actions .rl-btn {
+			display: none;
+		}
+		.rl-mobile-toggle {
+			display: inline-flex;
+		}
+	}
+</style>

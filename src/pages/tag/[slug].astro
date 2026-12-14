@@ -4,8 +4,8 @@ import {
 	getEmDashCollection,
 	decodeSlug,
 } from "emdash";
-import { Image } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
 
 const slug = decodeSlug(Astro.params.slug);
 const termsResult = await getTaxonomyTermsWithCacheHint("tag", {
@@ -35,38 +35,110 @@ if (Astro.cache?.enabled) {
 ---
 
 <Base
-	title={`Posts tagged "${term.label}"`}
-	description={`Posts tagged ${term.label}`}
+	title={`Etiqueta: ${term.label}`}
+	description={`Publicaciones etiquetadas con ${term.label}`}
 >
-	<h1>Tag: {term.label}</h1>
+	<header class="rl-tax-header">
+		<span class="rl-tag rl-tag--light">ETIQUETA</span>
+		<h1 class="rl-tax-title">#{term.label}</h1>
+	</header>
 
 	{
 		posts.length === 0 ? (
-			<p>No posts with this tag yet.</p>
+			<div class="rl-empty-state">
+				<p>No hay publicaciones con esta etiqueta todavía.</p>
+				<a href="/posts" class="rl-btn rl-btn--secondary rl-btn--sm">
+					Ver todas las publicaciones
+				</a>
+			</div>
 		) : (
-			<ul>
+			<div class="rl-tax-grid">
 				{posts.map((post) => (
-					<li>
-						<a href={`/posts/${post.id}`}>
-							{post.data.featured_image && (
-								<div {...post.edit.featured_image}><Image image={post.data.featured_image} /></div>
-							)}
-							<h2 {...post.edit.title}>{post.data.title}</h2>
-						</a>
-						{post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
-					</li>
+					<PostCard post={post} />
 				))}
-			</ul>
+			</div>
 		)
 	}
-	<nav aria-label="Pagination">
-		{cursor && <a href={`/tag/${term.slug}`}>First page</a>}
-		{
-			nextCursor && (
-				<a href={`/tag/${term.slug}?cursor=${encodeURIComponent(nextCursor)}`}>
-					Next page
-				</a>
-			)
-		}
-	</nav>
+
+	{
+		(cursor || nextCursor) && (
+			<nav class="rl-pagination" aria-label="Paginación">
+				{cursor && (
+					<a href={`/tag/${term.slug}`} class="rl-btn rl-btn--secondary rl-btn--sm">
+						← Primera página
+					</a>
+				)}
+				{nextCursor && (
+					<a
+						href={`/tag/${term.slug}?cursor=${encodeURIComponent(nextCursor)}`}
+						class="rl-btn rl-btn--secondary rl-btn--sm"
+					>
+						Página siguiente →
+					</a>
+				)}
+			</nav>
+		)
+	}
 </Base>
+
+<style>
+	.rl-tax-header {
+		padding-bottom: 24px;
+		margin-bottom: 32px;
+		border-bottom: 1px solid var(--rl-border-subtle);
+	}
+
+	.rl-tax-title {
+		margin: 14px 0 0;
+		font-size: var(--text-display-lg);
+		line-height: var(--leading-display-lg);
+		letter-spacing: var(--tracking-display-lg);
+		font-weight: 700;
+		color: var(--rl-deep-charcoal);
+	}
+
+	.rl-tax-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 24px;
+	}
+
+	.rl-empty-state {
+		padding: 32px;
+		background-color: var(--rl-canvas-light);
+		border: 1px solid var(--rl-border-subtle);
+		border-radius: var(--radius-lg);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+
+	.rl-empty-state p {
+		margin: 0;
+		color: var(--rl-slate-gray);
+	}
+
+	.rl-pagination {
+		margin-top: 36px;
+		display: flex;
+		gap: 12px;
+	}
+
+	@media (max-width: 960px) {
+		.rl-tax-title {
+			font-size: var(--text-display-mobile);
+			line-height: var(--leading-display-mobile);
+		}
+		.rl-tax-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.rl-tax-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
